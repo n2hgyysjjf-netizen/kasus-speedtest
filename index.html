@@ -36,14 +36,14 @@ input,select{font:inherit;font-size:16px;padding:10px 12px;min-height:44px;borde
 .btn:focus-visible,.face:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .note{font-size:14px;opacity:.8}
 .warn{font-size:14px;color:var(--red)}
-.robot{width:min(46vh,70vw);height:auto;aspect-ratio:240/260;display:block;flex:none}
+.robot{width:min(30vh,40vw);height:auto;aspect-ratio:240/260;display:block;flex:none}
+#robot{width:min(16vh,22vw)}
 .robot .mouth{transition:transform .08s}
-.robot.speaking .mouth{animation:talk .18s infinite alternate}
 .robot.happy .eye{transform:scaleY(.4);transform-box:fill-box;transform-origin:center}
 @keyframes talk{to{transform:scaleY(2.4)}}
 .robot .mouth{transform-box:fill-box;transform-origin:center}
-.faces{display:flex;gap:clamp(40px,14vw,200px);justify-content:center}
-.face{width:clamp(110px,22vh,190px);aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .1s,opacity .2s}
+.faces{display:flex;gap:clamp(48px,12vw,180px);justify-content:center}
+.face{width:clamp(150px,min(34vh,36vw),300px);aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .1s,opacity .2s}
 .face:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .face[disabled]{opacity:.35;cursor:default}
 .face svg{width:100%;height:100%;display:block}
@@ -101,7 +101,7 @@ textarea{width:100%;height:160px;font:13px/1.4 ui-monospace,Menlo,monospace;bord
     <p class="note">Abbrechen ist jederzeit über das kleine × oben rechts möglich. Die bis dahin erhobenen Daten bleiben erhalten.</p>
     <div class="actions"><button type="button" class="btn ghost small" id="allshare">Alle gespeicherten Ergebnisse teilen</button></div>
     <p class="note" id="allstat"></p>
-    <p class="note ver">Version 31.12.2026</p>
+    <p class="note ver">Version 31.12.2026 b</p>
   </form>
 </section>
 
@@ -373,7 +373,7 @@ async function trial(it,phase,n){
   cut=false;
   let tOn=null,tOff=null,ans=null,tAns=null,src='';
   const answered=new Promise(r=>{respond=k=>{if(ans)return;ans=k;tAns=performance.now();respond=null;setFaces(false);r()}});
-  setFaces(true);robot.classList.add('speaking');
+  setFaces(true);
   const sp=speak(it,()=>{tOn=performance.now();if(test&&deadline==null)startClock(tOn)})
     .then(r=>{src=r;tOff=performance.now();robot.classList.remove('speaking')});
   const tmo=sp.then(()=>wait(cfg.timeout*1000));
@@ -391,7 +391,7 @@ async function trial(it,phase,n){
     zeit_seit_teststart_ms:test&&ans&&res[cfg.cur].start!=null?Math.round(tAns-res[cfg.cur].start):'',
     audio:expired?'':src,zeit:new Date().toISOString()});
   if(!test){
-    if(ok===1){robot.classList.add('happy');$('fb').textContent='Prima!'}
+    if(ok===1){$('fb').textContent='Prima!'}
     else $('fb').textContent=ans?'Hör noch mal genau hin.':'Drück ruhig schneller.';
     await wait(1600);
   }else if(ans){
@@ -419,7 +419,6 @@ async function runTest(t){
   $('clock').textContent='';
   if(res[t].ende==='zeit'){$('tfill').style.transform='scaleX(0)';$('fb').textContent='Die Zeit ist um!'}
   else $('fb').textContent='Alle geschafft!';
-  $('robot').classList.add('happy');
   await wait(1800);
 }
 

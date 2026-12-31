@@ -1,7 +1,7 @@
 /* Kasus-Speedtest: speichert alle Dateien für den Offline-Betrieb.
    Bei jeder neuen Version die Versionsnummer unten erhöhen, dann holt sich das iPad
    beim nächsten Öffnen mit Internet die neue Fassung. */
-const CACHE = 'kasus-speedtest-2026-12-31';
+const CACHE = 'kasus-speedtest-2026-12-31b';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
