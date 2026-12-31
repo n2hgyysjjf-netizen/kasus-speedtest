@@ -36,7 +36,7 @@ input,select{font:inherit;font-size:16px;padding:10px 12px;min-height:44px;borde
 .btn:focus-visible,.face:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .note{font-size:14px;opacity:.8}
 .warn{font-size:14px;color:var(--red)}
-.robot{width:min(46vh,70vw);height:auto;display:block}
+.robot{width:min(46vh,70vw);height:auto;aspect-ratio:240/260;display:block;flex:none}
 .robot .mouth{transition:transform .08s}
 .robot.speaking .mouth{animation:talk .18s infinite alternate}
 .robot.happy .eye{transform:scaleY(.4);transform-box:fill-box;transform-origin:center}
@@ -82,26 +82,7 @@ textarea{width:100%;height:160px;font:13px/1.4 ui-monospace,Menlo,monospace;bord
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="robo" viewBox="0 0 240 260">
-    <ellipse cx="120" cy="250" rx="80" ry="8" fill="rgba(0,0,0,.12)"/>
-    <line x1="120" y1="18" x2="120" y2="44" stroke="#2c5d8f" stroke-width="6"/>
-    <circle cx="120" cy="16" r="10" fill="#e9b21f"/>
-    <rect x="40" y="44" width="160" height="120" rx="34" fill="#2c5d8f"/>
-    <rect x="40" y="44" width="160" height="40" rx="34" fill="#4f86bf" opacity=".5"/>
-    <rect x="58" y="68" width="124" height="76" rx="22" fill="#eaf3ff"/>
-    <ellipse class="eye" cx="95" cy="100" rx="11" ry="13" fill="#22201c"/>
-    <ellipse class="eye" cx="145" cy="100" rx="11" ry="13" fill="#22201c"/>
-    <rect class="mouth" x="104" y="122" width="32" height="7" rx="3.5" fill="#22201c"/>
-    <rect x="22" y="88" width="20" height="40" rx="9" fill="#4f86bf"/>
-    <rect x="198" y="88" width="20" height="40" rx="9" fill="#4f86bf"/>
-    <rect x="66" y="172" width="108" height="66" rx="22" fill="#2c5d8f"/>
-    <circle cx="100" cy="204" r="8" fill="#e9b21f"/><circle cx="140" cy="204" r="8" fill="#d6453d"/>
-    <path d="M80 34 l10 -16 10 12 10 -18 10 18 10 -12 10 16z" fill="#e9b21f" transform="translate(0,-6) scale(1)" opacity="0"/>
-  </symbol>
-  <symbol id="happy" viewBox="0 0 100 100"><circle cx="35" cy="40" r="7" fill="#fff"/><circle cx="65" cy="40" r="7" fill="#fff"/><path d="M28 60 Q50 82 72 60" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></symbol>
-  <symbol id="sad" viewBox="0 0 100 100"><circle cx="35" cy="40" r="7" fill="#fff"/><circle cx="65" cy="40" r="7" fill="#fff"/><path d="M28 74 Q50 54 72 74" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></symbol>
-</svg>
+
 
 <!-- Einstellungen für die Versuchsleitung -->
 <section class="screen on" id="s-setup">
@@ -120,13 +101,26 @@ textarea{width:100%;height:160px;font:13px/1.4 ui-monospace,Menlo,monospace;bord
     <p class="note">Abbrechen ist jederzeit über das kleine × oben rechts möglich. Die bis dahin erhobenen Daten bleiben erhalten.</p>
     <div class="actions"><button type="button" class="btn ghost small" id="allshare">Alle gespeicherten Ergebnisse teilen</button></div>
     <p class="note" id="allstat"></p>
-    <p class="note ver">Version 30.12.2026</p>
+    <p class="note ver">Version 31.12.2026</p>
   </form>
 </section>
 
 <!-- Einführung -->
 <section class="screen" id="s-intro">
-  <svg class="robot" id="r-intro"><use href="#robo"/></svg>
+  <svg class="robot" id="r-intro" viewBox="0 0 240 260" aria-hidden="true"><ellipse cx="120" cy="250" rx="80" ry="8" fill="rgba(0,0,0,.12)"/>
+    <line x1="120" y1="18" x2="120" y2="44" stroke="#2c5d8f" stroke-width="6"/>
+    <circle cx="120" cy="16" r="10" fill="#e9b21f"/>
+    <rect x="40" y="44" width="160" height="120" rx="34" fill="#2c5d8f"/>
+    <rect x="40" y="44" width="160" height="40" rx="34" fill="#4f86bf" opacity=".5"/>
+    <rect x="58" y="68" width="124" height="76" rx="22" fill="#eaf3ff"/>
+    <ellipse class="eye" cx="95" cy="100" rx="11" ry="13" fill="#22201c"/>
+    <ellipse class="eye" cx="145" cy="100" rx="11" ry="13" fill="#22201c"/>
+    <rect class="mouth" x="104" y="122" width="32" height="7" rx="3.5" fill="#22201c"/>
+    <rect x="22" y="88" width="20" height="40" rx="9" fill="#4f86bf"/>
+    <rect x="198" y="88" width="20" height="40" rx="9" fill="#4f86bf"/>
+    <rect x="66" y="172" width="108" height="66" rx="22" fill="#2c5d8f"/>
+    <circle cx="100" cy="204" r="8" fill="#e9b21f"/><circle cx="140" cy="204" r="8" fill="#d6453d"/>
+    <path d="M80 34 l10 -16 10 12 10 -18 10 18 10 -12 10 16z" fill="#e9b21f" transform="translate(0,-6) scale(1)" opacity="0"/></svg>
   <h1>Das ist Robo. Robo lernt gerade sprechen.</h1>
   <p class="note" style="text-align:center;max-width:560px">Sprechvorschlag für die Versuchsleitung. „Manchmal sagt Robo etwas richtig und manchmal noch falsch. Wenn Robo es richtig sagt, drückst du ganz schnell auf das lachende Gesicht. Wenn Robo es falsch sagt, drückst du ganz schnell auf das traurige Gesicht. Schaffst du ganz viele, bevor die Zeit um ist?“</p>
   <button class="btn" id="go-ueb">Üben</button>
@@ -134,7 +128,20 @@ textarea{width:100%;height:160px;font:13px/1.4 ui-monospace,Menlo,monospace;bord
 
 <!-- Durchgang -->
 <section class="screen" id="s-trial">
-  <svg class="robot" id="robot"><use href="#robo"/></svg>
+  <svg class="robot" id="robot" viewBox="0 0 240 260" aria-hidden="true"><ellipse cx="120" cy="250" rx="80" ry="8" fill="rgba(0,0,0,.12)"/>
+    <line x1="120" y1="18" x2="120" y2="44" stroke="#2c5d8f" stroke-width="6"/>
+    <circle cx="120" cy="16" r="10" fill="#e9b21f"/>
+    <rect x="40" y="44" width="160" height="120" rx="34" fill="#2c5d8f"/>
+    <rect x="40" y="44" width="160" height="40" rx="34" fill="#4f86bf" opacity=".5"/>
+    <rect x="58" y="68" width="124" height="76" rx="22" fill="#eaf3ff"/>
+    <ellipse class="eye" cx="95" cy="100" rx="11" ry="13" fill="#22201c"/>
+    <ellipse class="eye" cx="145" cy="100" rx="11" ry="13" fill="#22201c"/>
+    <rect class="mouth" x="104" y="122" width="32" height="7" rx="3.5" fill="#22201c"/>
+    <rect x="22" y="88" width="20" height="40" rx="9" fill="#4f86bf"/>
+    <rect x="198" y="88" width="20" height="40" rx="9" fill="#4f86bf"/>
+    <rect x="66" y="172" width="108" height="66" rx="22" fill="#2c5d8f"/>
+    <circle cx="100" cy="204" r="8" fill="#e9b21f"/><circle cx="140" cy="204" r="8" fill="#d6453d"/>
+    <path d="M80 34 l10 -16 10 12 10 -18 10 18 10 -12 10 16z" fill="#e9b21f" transform="translate(0,-6) scale(1)" opacity="0"/></svg>
   <div class="fb" id="fb" aria-live="polite"></div>
   <div class="faces" id="faces"></div>
   <div class="stars" id="stars"></div>
@@ -144,14 +151,40 @@ textarea{width:100%;height:160px;font:13px/1.4 ui-monospace,Menlo,monospace;bord
 
 <!-- Pause -->
 <section class="screen" id="s-pause">
-  <svg class="robot happy" style="width:min(34vh,60vw)"><use href="#robo"/></svg>
+  <svg class="robot happy" style="width:min(34vh,60vw)" viewBox="0 0 240 260" aria-hidden="true"><ellipse cx="120" cy="250" rx="80" ry="8" fill="rgba(0,0,0,.12)"/>
+    <line x1="120" y1="18" x2="120" y2="44" stroke="#2c5d8f" stroke-width="6"/>
+    <circle cx="120" cy="16" r="10" fill="#e9b21f"/>
+    <rect x="40" y="44" width="160" height="120" rx="34" fill="#2c5d8f"/>
+    <rect x="40" y="44" width="160" height="40" rx="34" fill="#4f86bf" opacity=".5"/>
+    <rect x="58" y="68" width="124" height="76" rx="22" fill="#eaf3ff"/>
+    <ellipse class="eye" cx="95" cy="100" rx="11" ry="13" fill="#22201c"/>
+    <ellipse class="eye" cx="145" cy="100" rx="11" ry="13" fill="#22201c"/>
+    <rect class="mouth" x="104" y="122" width="32" height="7" rx="3.5" fill="#22201c"/>
+    <rect x="22" y="88" width="20" height="40" rx="9" fill="#4f86bf"/>
+    <rect x="198" y="88" width="20" height="40" rx="9" fill="#4f86bf"/>
+    <rect x="66" y="172" width="108" height="66" rx="22" fill="#2c5d8f"/>
+    <circle cx="100" cy="204" r="8" fill="#e9b21f"/><circle cx="140" cy="204" r="8" fill="#d6453d"/>
+    <path d="M80 34 l10 -16 10 12 10 -18 10 18 10 -12 10 16z" fill="#e9b21f" transform="translate(0,-6) scale(1)" opacity="0"/></svg>
   <h1 id="pause-h">Super geübt! Jetzt geht es richtig los.</h1>
   <button class="btn" id="go-test">Weiter</button>
 </section>
 
 <!-- Zwischenergebnis nach dem Akkusativ-Test -->
 <section class="screen" id="s-mid">
-  <svg class="robot happy" style="width:min(24vh,44vw)"><use href="#robo"/></svg>
+  <svg class="robot happy" style="width:min(24vh,44vw)" viewBox="0 0 240 260" aria-hidden="true"><ellipse cx="120" cy="250" rx="80" ry="8" fill="rgba(0,0,0,.12)"/>
+    <line x1="120" y1="18" x2="120" y2="44" stroke="#2c5d8f" stroke-width="6"/>
+    <circle cx="120" cy="16" r="10" fill="#e9b21f"/>
+    <rect x="40" y="44" width="160" height="120" rx="34" fill="#2c5d8f"/>
+    <rect x="40" y="44" width="160" height="40" rx="34" fill="#4f86bf" opacity=".5"/>
+    <rect x="58" y="68" width="124" height="76" rx="22" fill="#eaf3ff"/>
+    <ellipse class="eye" cx="95" cy="100" rx="11" ry="13" fill="#22201c"/>
+    <ellipse class="eye" cx="145" cy="100" rx="11" ry="13" fill="#22201c"/>
+    <rect class="mouth" x="104" y="122" width="32" height="7" rx="3.5" fill="#22201c"/>
+    <rect x="22" y="88" width="20" height="40" rx="9" fill="#4f86bf"/>
+    <rect x="198" y="88" width="20" height="40" rx="9" fill="#4f86bf"/>
+    <rect x="66" y="172" width="108" height="66" rx="22" fill="#2c5d8f"/>
+    <circle cx="100" cy="204" r="8" fill="#e9b21f"/><circle cx="140" cy="204" r="8" fill="#d6453d"/>
+    <path d="M80 34 l10 -16 10 12 10 -18 10 18 10 -12 10 16z" fill="#e9b21f" transform="translate(0,-6) scale(1)" opacity="0"/></svg>
   <h1>Das erste Spiel ist geschafft!</h1>
   <div class="panel">
     <p class="note">Zwischenergebnis für die Versuchsleitung</p>
@@ -162,7 +195,20 @@ textarea{width:100%;height:160px;font:13px/1.4 ui-monospace,Menlo,monospace;bord
 
 <!-- Ende -->
 <section class="screen" id="s-end">
-  <svg class="robot happy" style="width:min(28vh,50vw)"><use href="#robo"/></svg>
+  <svg class="robot happy" style="width:min(28vh,50vw)" viewBox="0 0 240 260" aria-hidden="true"><ellipse cx="120" cy="250" rx="80" ry="8" fill="rgba(0,0,0,.12)"/>
+    <line x1="120" y1="18" x2="120" y2="44" stroke="#2c5d8f" stroke-width="6"/>
+    <circle cx="120" cy="16" r="10" fill="#e9b21f"/>
+    <rect x="40" y="44" width="160" height="120" rx="34" fill="#2c5d8f"/>
+    <rect x="40" y="44" width="160" height="40" rx="34" fill="#4f86bf" opacity=".5"/>
+    <rect x="58" y="68" width="124" height="76" rx="22" fill="#eaf3ff"/>
+    <ellipse class="eye" cx="95" cy="100" rx="11" ry="13" fill="#22201c"/>
+    <ellipse class="eye" cx="145" cy="100" rx="11" ry="13" fill="#22201c"/>
+    <rect class="mouth" x="104" y="122" width="32" height="7" rx="3.5" fill="#22201c"/>
+    <rect x="22" y="88" width="20" height="40" rx="9" fill="#4f86bf"/>
+    <rect x="198" y="88" width="20" height="40" rx="9" fill="#4f86bf"/>
+    <rect x="66" y="172" width="108" height="66" rx="22" fill="#2c5d8f"/>
+    <circle cx="100" cy="204" r="8" fill="#e9b21f"/><circle cx="140" cy="204" r="8" fill="#d6453d"/>
+    <path d="M80 34 l10 -16 10 12 10 -18 10 18 10 -12 10 16z" fill="#e9b21f" transform="translate(0,-6) scale(1)" opacity="0"/></svg>
   <h1>Geschafft, danke fürs Mitspielen!</h1>
   <div class="panel">
     <p class="note">Für die Versuchsleitung (nur Testphase)</p>
@@ -219,70 +265,65 @@ function order(list){for(let t=0;t<500;t++){const s=shuffle(list);if(s.every((x,
 const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id!=='s-trial')$('snd').classList.remove('on')};
 const NAME={akk:'Akkusativ',dat:'Dativ'};
 const cfg={};
-let voices=[],respond=null,data=[],aborted=false;
+let respond=null,data=[],aborted=false;
 let tests=[],tIdx=0,res={};          /* res[test] = {start, dauer, ende: 'zeit' | 'alle' | 'abbruch'} */
 let cut=false,timeUp=null,deadline=null,rafId=0;
 
-/* ===== Stimmen ===== */
-function loadVoices(){
-  if(!('speechSynthesis' in window)){$('vwarn').hidden=false;return}
-  voices=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));
-  $('vwarn').hidden=voices.length>0||Object.keys(BUF).length>=84;
-}
-loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
-
-/* Audio-Kontext; muss durch ein Antippen freigeschaltet werden (iOS/Chrome-Regeln) */
-let actx=null;
-function ctx(){if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C)actx=new C()}return actx}
+/* ===== Tonwiedergabe =====
+   Ein einziges <audio>-Element für alle Sätze. Es wird beim ersten Antippen freigeschaltet
+   und darf danach auch ohne Antippen abspielen (iPad/Safari- und Chrome-Regeln).
+   Anders als Web Audio wird es nicht vom Stumm-Modus des iPads stummgeschaltet. */
+const SILENCE='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//tAwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAHAAADkQBQUFBQUFBQUFBQUFBQUG1tbW1tbW1tbW1tbW1tioqKioqKioqKioqKioqoqKioqKioqKioqKioqKjFxcXFxcXFxcXFxcXFxeLi4uLi4uLi4uLi4uLi//////////////////8AAAAATGF2YzYwLjMxAAAAAAAAAAAAAAAAJANpAAAAAAAAA5G5oLCCAAAAAAD/+xDEAAPAAAGkAAAAIAAANIAAAARMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVf/7EsQpg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EMRTg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sSxH0DwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQxKcDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xLE0IPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xDE1gPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==';
+const URLS={};
+const player=new Audio();
+player.preload='auto';player.setAttribute('playsinline','');player.setAttribute('webkit-playsinline','');
+let unlocked=false,curFin=null;
 function unlock(){
-  try{const c=ctx();if(c){c.resume&&c.resume();const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0)}}catch(e){}
-  try{if('speechSynthesis' in window&&!speechSynthesis.speaking){const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='de-DE';speechSynthesis.speak(u)}}catch(e){}
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  if(unlocked&&!player.paused)return;
+  try{player.src=SILENCE;const p=player.play();if(p&&p.then)p.then(()=>{unlocked=true}).catch(()=>{});else unlocked=true}catch(e){}
 }
 
-
-/* Eingebettete Aufnahmen (84 Sätze, Sprecherin, Dezember 2026) beim Öffnen dekodieren */
-async function loadEmbedded(){
-  const c=ctx(),keys=Object.keys(AUDIO_B64);let ok=0;
-  if(!c){$('astat').textContent='Dieser Browser kann keine Aufnahmen abspielen.';return}
+/* Eingebettete Aufnahmen (84 Sätze) beim Öffnen als abspielbare Dateien bereitstellen */
+function loadEmbedded(){
+  const keys=Object.keys(AUDIO_B64);let ok=0;
   for(const k of keys){
     try{const bin=atob(AUDIO_B64[k]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-      BUF[k]=await new Promise((res,rej)=>c.decodeAudioData(u.buffer,res,rej));ok++}catch(e){}
+      URLS[k]=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}));ok++}catch(e){}
   }
-  $('astat').textContent=ok===keys.length?`Alle ${ok} Aufnahmen sind geladen.`:`Nur ${ok} von ${keys.length} Aufnahmen konnten geladen werden. Fehlende Sätze spricht das Gerät.`;
-  if(ok===keys.length)$('vwarn').hidden=true;
+  $('astat').textContent=ok===keys.length?`Alle ${ok} Aufnahmen sind geladen.`:`Nur ${ok} von ${keys.length} Aufnahmen konnten geladen werden.`;
+  $('vwarn').hidden=true;
 }
 loadEmbedded();
 
-/* Ergebnis 'datei', 'tts', 'stumm' oder 'abgebrochen' */
+/* Ergebnis 'datei', 'stumm' oder 'abgebrochen' */
 function speak(it,onStart){
   return new Promise(res=>{
-    let started=false,ended=false;
-    const st=()=>{if(!started){started=true;onStart()}};
-    const fin=r=>{if(!ended){ended=true;res(r)}};
-    const mute=()=>{if(cut){fin('abgebrochen');return}st();$('snd').classList.add('on');fin('stumm')};
-    const buf=BUF[it.key],c=actx;
-    if(buf&&c){
-      try{c.resume&&c.resume();const s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);
-        window.__src=s;s.onended=()=>fin(cut?'abgebrochen':'datei');s.start(0);st();return}catch(e){}
-    }
-    if(!('speechSynthesis' in window)){mute();return}
-    const u=new SpeechSynthesisUtterance(it.satz);u.lang='de-DE';
-    if(cfg.voice)u.voice=cfg.voice;u.rate=cfg.rate||0.9;
-    window.__utt=u; /* Referenz halten, sonst feuert onend in Chrome teils nicht */
-    const wd=setTimeout(()=>{if(!started){try{speechSynthesis.cancel()}catch(e){}mute()}},2500);
-    u.onstart=()=>{$('snd').classList.remove('on');st()};
-    u.onend=()=>{clearTimeout(wd);started?fin(cut?'abgebrochen':'tts'):mute()};
-    u.onerror=()=>{clearTimeout(wd);mute()};
-    try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){clearTimeout(wd);mute()}
+    let started=false,ended=false,wd=0;
+    const st=()=>{if(!started){started=true;clearTimeout(wd);$('snd').classList.remove('on');onStart()}};
+    const fin=r=>{if(ended)return;ended=true;clearTimeout(wd);curFin=null;player.onplaying=player.onended=player.onerror=null;res(r)};
+    const mute=()=>{if(cut){fin('abgebrochen');return}if(!started){started=true;onStart()}$('snd').classList.add('on');fin('stumm')};
+    curFin=fin;
+    const url=URLS[it.key];
+    if(!url){mute();return}
+    player.onplaying=st;
+    player.onended=()=>{started?fin(cut?'abgebrochen':'datei'):mute()};
+    player.onerror=()=>mute();
+    wd=setTimeout(()=>{if(!started){try{player.pause()}catch(e){}mute()}},3000);
+    try{
+      player.pause();player.src=url;
+      const p=player.play();
+      if(p&&p.then)p.then(()=>{unlocked=true}).catch(()=>{try{player.pause()}catch(e){}mute()});
+    }catch(e){mute()}
   });
 }
 function stopAudio(){
   cut=true;
-  try{speechSynthesis.cancel()}catch(e){}
-  try{window.__src&&window.__src.stop()}catch(e){}
+  try{player.pause()}catch(e){}
+  if(curFin)curFin('abgebrochen');
 }
 $('probe').onclick=()=>{
-  readCfg();unlock();cut=false;$('pstat').textContent='Robo spricht einen Testsatz …';
+  readCfg();cut=false;$('pstat').textContent='Robo spricht einen Testsatz …';
   speak({key:'liegen_01_korrekt',satz:'Die Krone liegt auf dem Tisch.'},()=>{}).then(r=>{
     $('pstat').textContent=r==='stumm'?'Es kam kein Ton. Bitte Lautstärke und Stummschalter prüfen.':'Ton funktioniert. Falls es zu leise oder zu laut war, die Lautstärke am Gerät anpassen und noch einmal testen.';
   });
@@ -292,13 +333,12 @@ function readCfg(){
   /* Feste Einstellungen: erst Akkusativ, dann Dativ; lachendes (grünes) Gesicht immer rechts */
   cfg.id=$('cid').value.trim().toUpperCase().replace(/^([A-M])(\d)$/,'$10$2'); /* B7 wird zu B07 */cfg.list='akk-dat';cfg.side='rechts';
   cfg.limit=90;cfg.timeout=5;cfg.bar=true;cfg.rate=0.9;
-  cfg.voice=voices.find(v=>v.lang==='de-DE')||voices[0]||null;
 }
 
 /* ===== Buttons ===== */
 function buildFaces(){
-  const k='<button class="face korrekt" data-k="korrekt" aria-label="richtig"><svg><use href="#happy"/></svg></button>';
-  const f='<button class="face inkorrekt" data-k="inkorrekt" aria-label="falsch"><svg><use href="#sad"/></svg></button>';
+  const k='<button class="face korrekt" data-k="korrekt" aria-label="richtig"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="35" cy="40" r="7" fill="#fff"/><circle cx="65" cy="40" r="7" fill="#fff"/><path d="M28 60 Q50 82 72 60" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></svg></button>';
+  const f='<button class="face inkorrekt" data-k="inkorrekt" aria-label="falsch"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="35" cy="40" r="7" fill="#fff"/><circle cx="65" cy="40" r="7" fill="#fff"/><path d="M28 74 Q50 54 72 74" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></svg></button>';
   $('faces').innerHTML=cfg.side==='links'?k+f:f+k;
   $('faces').querySelectorAll('.face').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();respond&&respond(b.dataset.k)}));
 }
@@ -503,6 +543,9 @@ $('again').onclick=()=>{$('cid').value='';show('s-setup')};
 
 /* Offline-Modus: speichert die Seite beim ersten Öffnen auf dem iPad */
 if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){
+  /* Neue Version gefunden: auf der Startseite automatisch neu laden */
+  let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded&&$('s-setup').classList.contains('on')){reloaded=true;location.reload()}});
   navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
     $('ostat').textContent='Offline-Modus bereit. Der Test funktioniert auf diesem Gerät jetzt auch ohne Internet.';
   }).catch(()=>{$('ostat').textContent='Offline-Modus konnte nicht eingerichtet werden. Bitte mit Internet neu laden.'});
